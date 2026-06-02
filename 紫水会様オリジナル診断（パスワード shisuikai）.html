@@ -1,0 +1,300 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',sans-serif}
+.app{color:#1a1a1a;background:#f5f5f0;min-height:100vh}
+.nav{background:#fff;border-bottom:1px solid #e8e8e8;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-org{font-size:10px;color:#888;letter-spacing:.5px}
+.nav-title{font-size:15px;font-weight:600}
+.bdg{font-size:11px;padding:4px 12px;border-radius:99px;font-weight:500}
+.bdg-p{background:#EEEDFE;color:#3C3489}
+.bdg-g{background:#E8F5E9;color:#2E7D32}
+.nav-admin-btn{font-size:12px;padding:6px 14px;border-radius:8px;background:#f0f0f0;color:#555;border:none;cursor:pointer;font-weight:500;font-family:inherit}
+.nav-admin-btn:hover{background:#e0e0e0}
+.card{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.btn{border:none;padding:12px 20px;border-radius:10px;font-size:14px;cursor:pointer;font-weight:500;font-family:inherit;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btnp{background:#3C3489;color:#fff;width:100%}
+.btnsec{background:#f0f0f0;color:#333}
+.btnsm{padding:6px 14px;font-size:12px;border-radius:8px}
+.inp{width:100%;border:1.5px solid #e0e0e0;border-radius:10px;padding:11px 14px;font-size:15px;font-family:inherit;background:#fff;color:#1a1a1a;outline:none;transition:border .15s}
+.inp:focus{border-color:#3C3489}
+.tab-bar{display:flex;background:#fff;border-bottom:1px solid #e8e8e8;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{padding:12px 16px;font-size:13px;color:#999;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;font-weight:500}
+.tab.on{color:#3C3489;border-bottom-color:#3C3489}
+.pane{display:none;padding:16px;max-width:680px;margin:0 auto}
+.pane.on{display:block}
+.choice{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border:1.5px solid #e8e8e8;border-radius:12px;margin-bottom:10px;cursor:pointer;font-size:14px;line-height:1.6;background:#fff;transition:all .15s}
+.choice:hover{border-color:#3C3489;background:#f8f7ff}
+.choice.on{border-color:#3C3489;background:#EEEDFE}
+.choice input[type=radio]{margin-top:3px;accent-color:#3C3489;flex-shrink:0;width:18px;height:18px}
+.prog-wrap{height:6px;background:#e8e8e8;border-radius:99px;margin-bottom:6px;overflow:hidden}
+.prog-fill{height:6px;background:#3C3489;border-radius:99px;transition:width .4s}
+.prog-label{font-size:12px;color:#999;text-align:right;margin-bottom:8px}
+.person-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.person-row:last-child{border-bottom:none}
+.person-row:hover{opacity:.75}
+.av{width:40px;height:40px;border-radius:50%;background:#EEEDFE;color:#3C3489;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0}
+.avlg{width:48px;height:48px;font-size:16px}
+.done-wrap{text-align:center;padding:48px 20px}
+.chip{display:inline-block;font-size:11px;padding:3px 10px;border-radius:99px;margin:3px 3px 0 0;font-weight:500}
+.chip-ok{background:#E8F5E9;color:#2E7D32}
+.chip-am{background:#FFF3E0;color:#E65100}
+.chip-rd{background:#FFEBEE;color:#C62828}
+.pw-wrap{max-width:360px;margin:60px auto;padding:0 16px}
+.err{color:#C62828;font-size:13px;margin-top:8px;display:none}
+select{border:1.5px solid #e0e0e0;background:#fff;color:#1a1a1a;padding:8px 10px;border-radius:10px;font-size:13px;font-family:inherit}
+textarea.inp{resize:vertical}
+.q-card{border:1px solid #e8e8e8;border-radius:14px;margin-bottom:14px;overflow:hidden}
+.q-head{padding:14px 16px;border-bottom:1px solid #f0f0f0;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.q-ans{padding:11px 16px;background:#f9f9f7;font-size:14px;color:#444;font-weight:500;border-bottom:1px solid #f0f0f0}
+.drill-sec{padding:14px 16px;border-bottom:1px solid #f0f0f0}
+.drill-lbl{font-size:10px;font-weight:700;color:#aaa;letter-spacing:.8px;margin-bottom:10px}
+.drill-item{display:flex;gap:10px;margin-bottom:10px;font-size:13px;line-height:1.65}
+.dnum{width:22px;height:22px;border-radius:50%;background:#3C3489;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.dnum-am{background:#E65100}
+.dnum-rd{background:#C62828}
+.memo-box{padding:14px 16px}
+.memo-lbl{font-size:10px;font-weight:700;letter-spacing:.8px;margin-bottom:10px}
+.memo-row{display:flex;gap:8px;margin-bottom:8px;font-size:13px;line-height:1.65}
+.memo-icon{width:20px;flex-shrink:0;text-align:center;margin-top:1px}
+.jump-item{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:13px;color:#C62828;margin-bottom:6px}
+.jump-item:hover{background:#FFEBEE}
+.axis-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.axis-lbl{font-size:12px;color:#666;width:108px;flex-shrink:0}
+.axis-track{flex:1;height:10px;background:#f0f0f0;border-radius:99px;overflow:hidden}
+.axis-fill{height:10px;border-radius:99px}
+.axis-val{font-size:12px;font-weight:700;width:36px;text-align:right;flex-shrink:0}
+.q-note{font-size:12px;color:#888;margin-bottom:12px;line-height:1.6;padding:8px 12px;background:#fafafa;border-radius:8px;border-left:3px solid #e0e0e0}
+</style>
+
+<div class="app">
+<div class="nav">
+  <div>
+    <div class="nav-org">SHISUI-KAI ORIGINAL</div>
+    <div class="nav-title">紫水会オリジナル診断</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="bdg bdg-p" id="mode-badge">受検者</span>
+    <button class="nav-admin-btn" onclick="showGate()">面接担当</button>
+  </div>
+</div>
+
+<div id="view-applicant">
+  <div style="max-width:480px;margin:0 auto;padding:16px">
+    <div class="card">
+      <div style="font-size:16px;font-weight:600;margin-bottom:8px">自分に一番近いものを選んでください 😊</div>
+      <div style="font-size:14px;color:#555;line-height:1.8">正解はありません。いい答えを選ぼうとしなくて大丈夫です。アルバイトや友だちといるときの、ふだんの自分に一番近いものを気軽に選んでください。</div>
+      <div style="font-size:12px;color:#aaa;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0f0;line-height:1.6">この診断は合否の判断には使いません。面接の会話のきっかけにするものです。</div>
+    </div>
+    <div class="prog-label" id="prog-label">0 / 15問</div>
+    <div class="prog-wrap"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+    <div id="a-questions"></div>
+    <div id="a-name-block" style="display:none">
+      <div class="card">
+        <div style="font-size:15px;font-weight:600;margin-bottom:6px">もうすぐ完了です！</div>
+        <div style="font-size:13px;color:#888;margin-bottom:12px">お名前を入力して送信してください</div>
+        <input type="text" class="inp" id="a-name" placeholder="例：山田 花子" style="margin-bottom:12px">
+        <button class="btn btnp" onclick="submitApplicant()">送信する</button>
+      </div>
+    </div>
+    <div class="done-wrap" id="a-done" style="display:none">
+      <div style="font-size:52px;margin-bottom:16px">✅</div>
+      <div style="font-size:20px;font-weight:600;margin-bottom:8px">ありがとうございました！</div>
+      <div style="font-size:14px;color:#666;line-height:1.8">送信できました。<br>面接官にお声がけください。</div>
+    </div>
+  </div>
+</div>
+
+<div id="view-gate" style="display:none">
+  <div class="pw-wrap">
+    <div class="card">
+      <div style="font-size:12px;color:#999;margin-bottom:4px">紫水会オリジナル診断</div>
+      <div style="font-size:17px;font-weight:600;margin-bottom:14px">面接担当者ログイン</div>
+      <input type="password" class="inp" id="pw" placeholder="パスワード" onkeydown="if(event.key==='Enter')checkPw()" style="margin-bottom:12px">
+      <button class="btn btnp" onclick="checkPw()">ログイン</button>
+      <div class="err" id="pw-err">パスワードが違います。もう一度お試しください。</div>
+      <div style="margin-top:16px;text-align:center"><button class="btn btnsec btnsm" onclick="showApplicant()">← 受検者画面に戻る</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="view-admin" style="display:none">
+  <div class="tab-bar">
+    <div class="tab on" onclick="atab('results')">受検者一覧</div>
+    <div class="tab" onclick="atab('detail')">個人レポート</div>
+    <div class="tab" onclick="atab('edit')">設問編集</div>
+    <div class="tab" onclick="atab('settings')">設定</div>
+  </div>
+  <div id="p-results" class="pane on">
+    <div style="font-size:11px;font-weight:700;color:#aaa;letter-spacing:.5px;margin-bottom:10px">本日の受検者</div>
+    <div class="card" style="padding:4px 20px"><div id="result-list"></div></div>
+    <div style="margin-top:10px;text-align:center"><button class="btn btnsec btnsm" onclick="showApplicant()">← 受検者画面に戻る</button></div>
+  </div>
+  <div id="p-detail" class="pane"><div id="detail-content"></div></div>
+  <div id="p-edit" class="pane">
+    <div class="card">
+      <div style="display:flex;align-items:center;margin-bottom:16px">
+        <div style="font-size:16px;font-weight:600">設問の編集</div>
+        <div style="flex:1"></div>
+        <button class="btn btnsec btnsm" onclick="addQ()">＋ 追加</button>
+      </div>
+      <div id="edit-list"></div>
+    </div>
+  </div>
+  <div id="p-settings" class="pane">
+    <div class="card">
+      <div style="font-size:16px;font-weight:600;margin-bottom:16px">設定</div>
+      <div style="font-size:11px;font-weight:700;color:#aaa;margin-bottom:8px">パスワードの変更</div>
+      <div style="display:flex;gap:8px;margin-bottom:4px">
+        <input type="password" class="inp" id="new-pw" placeholder="新しいパスワード">
+        <button class="btn btnsec btnsm" onclick="changePw()" style="white-space:nowrap">変更</button>
+      </div>
+      <div id="pw-ok" style="display:none;color:#2E7D32;font-size:13px;margin-top:6px">✓ 変更しました</div>
+      <div style="font-size:11px;font-weight:700;color:#aaa;margin:20px 0 8px">受検者データのリセット</div>
+      <button class="btn btnsm" style="background:#FFEBEE;color:#C62828;border:none" onclick="resetData()">本日のデータを全削除</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+var PW="shisuikai";
+var selIdx=null;
+var curAns=[];
+var curShuffles=[];
+
+var axisMap={
+  stress:{label:"ストレス耐性",icon:"💪"},
+  team:{label:"チーム適性",icon:"🤝"},
+  initiative:{label:"自走力",icon:"⚡"},
+  emotion:{label:"感情コントロール",icon:"🧘"},
+  blame:{label:"自己責任感",icon:"🪞"},
+  self:{label:"自己認識",icon:"🌱"},
+  motivation:{label:"動機の質",icon:"🎯"}
+};
+
+var Qs=[
+{text:"友だちから「仕事、なにで選んだの？」と聞かれたとき、あなたはどう答えそうですか？",note:"どれを選んでも大丈夫です。一番「自分っぽいな」と思うものを選んでください。",axis:"motivation",choices:[{t:"「やりたいことに近かったから」と答える",h:"high",l:"目標動機型"},{t:"「雰囲気がよさそうだったから」と答える",h:"mid",l:"環境動機型"},{t:"「給料がよかったから」と答える",h:"mid",l:"条件動機型"},{t:"「なんとなく受かったから」と答える",h:"low",l:"流れ型"},{t:"「今いた場所を出たかったから」と答える",h:"low",l:"逃げ動機型"}],drills:{high:{経験:"「やりたいことに近かった、というのはどんなことですか？」",逆境:"「やりたいこととずれた場面はありましたか？そのときどうしましたか？」",判断:"「次の仕事を選ぶとき、何を一番大事にしますか？」",役割:"「チームの中でどんな立ち位置でいることが多かったですか？」",再現:"「うちでやりたいことに近づける、とイメージできますか？」"},mid:{経験:"「雰囲気がいいと感じた場面を教えてください」",逆境:"「雰囲気が合わないと感じたことはありましたか？」",判断:"「職場を選ぶとき、一番外せない条件は何ですか？」",役割:"「チームの中でどんな役割を担っていることが多かったですか？」",再現:"「うちの雰囲気を見てどう感じましたか？」"},low:{経験:"「今の状況から変わりたいと思ったきっかけを教えてください」",逆境:"「前の場所で一番きつかったのはどんなことでしたか？」",判断:"「うちを選んだ理由を教えてください」",役割:"「前の場所ではどんな立場でしたか？」",再現:"「うちでも同じような不満が出たとき、どうしますか？」"}},memo:{high:{bg:"「やりたいこと」に向かって動いている人です。内発的な動機があるため、仕事への姿勢が安定しやすいです。",ap:"「やりたいこと」が具体的かどうかを確認してください。漠然としている場合は「たとえばどんな場面で？」と深掘りを。",ri:"特になし。目標と現実のギャップが大きいと早期失望につながるため、入職前に現場のリアルを伝えてください。"},mid:{bg:"環境や条件を重視するタイプです。「逃げ動機」ではなく「合う場所を探している」段階の可能性があります。",ap:"「うちの雰囲気はどう感じますか？」と率直に聞くと本音が出やすいです。",ri:"シフト変更や配属変更など条件が変わったときに不満が出やすい傾向があります。"},low:{bg:"「なんとなく」「逃げたくて」という動機は、次の職場でも同じ問題が繰り返されるリスクがあります。",ap:"責めずに「今どんな状況ですか？」と現状から聞いてください。",ri:"うちへの具体的な期待を必ず確認してください。"}}},
+{text:"アルバイトや仕事で、続けるのがしんどくなったことはありますか？そのとき、どうしていましたか？",note:"「辞めた」も全然ありです。一番近いものを選んでください。",axis:"stress",choices:[{t:"しばらく耐えながら、自分なりに乗り越えた",h:"high",l:"自力耐久型"},{t:"誰かに話して、気持ちを整理してから続けた",h:"high",l:"相談継続型"},{t:"「もう少し」と思いながら、なんとなく続けた",h:"mid",l:"惰性型"},{t:"しんどくなったら、わりとすぐ辞めることが多かった",h:"low",l:"即離脱型"},{t:"そういった経験はまだない",h:"mid",l:"未経験"}],drills:{high:{経験:"「乗り越えられた場面で、一番支えになったものは何でしたか？」",逆境:"「それでもしんどかったとき、どんなことがありましたか？」",判断:"「続けるか辞めるかを判断するとき、何を基準にしていますか？」",役割:"「そのときの職場で、自分はどんな役割を担っていましたか？」",再現:"「うちで同じようにしんどくなったとき、誰かに話せそうですか？」"},mid:{経験:"「なんとなく続けていた中で、続けてよかったと感じた瞬間はありましたか？」",逆境:"「続けるのが一番しんどかった場面を教えてください」",判断:"「辞めなかった理由は何でしたか？」",役割:"「その職場で周りとはどんな関わり方をしていましたか？」",再現:"「入職してから嫌なことがあったら、どう対処しようと思いますか？」"},low:{経験:"「辞めてよかったと思う部分と、後悔した部分はありますか？」",逆境:"「辞める決め手になったのは、どんなことでしたか？」",判断:"「辞めるとき、一番重視したことは何でしたか？」",役割:"「辞めるとき、周りへの影響は気になりましたか？」",再現:"「うちでしんどくなったとき、まず誰に相談しますか？」"}},memo:{high:{bg:"ストレスがかかっても踏ん張れる経験をしてきた人です。",ap:"「しんどかったとき、具体的にどう乗り越えましたか？」と深掘りしてください。自力すぎる人は孤立リスクがあります。",ri:"特になし。「相談できる人がいるか」を入職後も確認する体制を作ってください。"},mid:{bg:"明確な意志より流れで動くタイプです。突然辞めるケースもあります。",ap:"「今後はどうしたいですか？」と未来志向で聞くと本人の意志が確認できます。",ri:"特定のトリガーで急に辞める可能性があります。入職後のフォローを手厚くしてください。"},low:{bg:"「しんどくなったら辞める」パターンが定着している可能性があります。",ap:"「辞めたことを後悔したことはありますか？」と聞くと自己認識の深さが確認できます。",ri:"同じパターンが繰り返されるリスクがあります。「辞めたくなったらまず話してほしい」と入職前に伝えてください。"}}},
+{text:"職場の先輩から、自分は何も悪くないのに強い言い方をされました。そのとき、頭に最初に浮かぶのはどれですか？",note:"「正しい反応」ではなく、実際に最初に浮かびそうなものを選んでください。",axis:"emotion",choices:[{t:"「なんでそう言われたんだろう」とまず考える",h:"high",l:"内省型"},{t:"「とりあえず今は黙っておこう」と思う",h:"mid",l:"抑制型"},{t:"「後で誰かに話してすっきりしよう」と思う",h:"mid",l:"発散型"},{t:"「なんで私が言われないといけないの」と腹が立つ",h:"low",l:"反発型"},{t:"「もうここにいたくない」という気持ちが出てくる",h:"low",l:"回避型"}],drills:{high:{経験:"「そうやって考えて対処できた経験を教えてください」",逆境:"「考えても答えが出なかったとき、どうしましたか？」",判断:"「その後、自分の気持ちを伝えることはありましたか？」",役割:"「そのときの立場はどうでしたか？」",再現:"「うちでも同じような場面が出るかもしれません。どう動きますか？」"},mid:{経験:"「黙っていてうまくいった経験と、うまくいかなかった経験を教えてください」",逆境:"「黙っていることの限界が来たとき、どうしましたか？」",判断:"「我慢し続けるか誰かに話すか、どうやって決めますか？」",役割:"「そのとき周りはどんな状況でしたか？」",再現:"「うちでは定期的に面談があります。そういう場で話せそうですか？」"},low:{経験:"「腹が立ったり、いたくなったりして、その後どうなりましたか？」",逆境:"「感情を抑えるのが一番難しかった場面を教えてください」",判断:"「感情が出そうなとき、自分でどうしようとしていますか？」",役割:"「そのとき周りはどう関わってくれましたか？」",再現:"「うちでも似た場面があります。どんなサポートがあれば助かりますか？」"}},memo:{high:{bg:"感情と思考を切り離せる人です。「なぜ」と考える習慣は現場での冷静な対応につながります。",ap:"「実際に冷静に対処できた経験」を引き出してください。",ri:"特になし。内省が強すぎて自己否定に向かうタイプもいるため確認を。"},mid:{bg:"表面を保つことができますが、内側で蓄積するタイプです。",ap:"「溜まったときはどこに吐き出しますか？」と聞くとガス抜きの方法が確認できます。",ri:"長期的に抑制が続くと突発的な離職につながりやすいです。定期的に声をかける体制を作ってください。"},low:{bg:"感情の影響を受けやすく、ストレスが仕事や行動に直結するタイプです。",ap:"「そういうとき、自分でどうしようとしていますか？」と自己認識を確認してください。",ri:"利用者や上司とのやり取りでも同様のパターンが出る可能性があります。早期のサポート体制が必要です。"}}},
+{text:"友だちが「仕事でミスして上司に怒られた。でも自分は悪くないと思う」と言っています。あなたはどう思いますか？",note:"友だちの話を聞いたときの、率直な気持ちを選んでください。",axis:"blame",choices:[{t:"「本当に自分のせいじゃないなら、ちゃんと説明すればいいよ」と思う",h:"high",l:"事実確認型"},{t:"「でも自分にも何かできることがあったかもね」と思う",h:"high",l:"内省促進型"},{t:"「それはきついね」と共感する",h:"mid",l:"共感型"},{t:"「上司が悪いんじゃないの」とすぐ同意したくなる",h:"low",l:"他責同調型"},{t:"「それなら辞めたほうがいいよ」と言いたくなる",h:"low",l:"離脱促進型"}],drills:{high:{経験:"「自分のミスを認めて、立て直せた経験を教えてください」",逆境:"「自分に非があるとわかっても、認めにくかった場面はありましたか？」",判断:"「ミスをしたとき、まず何をしますか？」",役割:"「そのときチームの中でどんな立場でしたか？」",再現:"「うちでミスをしたとき、正直に話してもらえそうですか？」"},mid:{経験:"「共感しながらも、一緒に解決策を考えた経験はありますか？」",逆境:"「友だちの愚痴に引きずられて、自分も落ち込んだことはありますか？」",判断:"「どちらの話が正しいか、どうやって判断しますか？」",役割:"「そういうとき、あなたはどんな立場でいることが多いですか？」",再現:"「うちで不満が出たとき、誰かに相談してもらえそうですか？」"},low:{経験:"「上司や職場を責めたくなって、その後どうなりましたか？」",逆境:"「環境のせいにして解決しなかった場面はありましたか？」",判断:"「職場に不満を感じたとき、最初に何をしますか？」",役割:"「そのときの職場での立ち位置を教えてください」",再現:"「うちで不満が出たとき、どこに話を持っていきますか？」"}},memo:{high:{bg:"物事を客観的に見て、自分にできることを考えられる人です。",ap:"「自分のミスを認めた経験」を実際に引き出してください。",ri:"特になし。自責が強すぎる場合はメンタル面も確認を。"},mid:{bg:"共感力が高い人です。ただし周囲の感情に引きずられやすい側面もあります。",ap:"「自分はどう思ったか」を聞くと、他者と自分の意見を分けられるかが確認できます。",ri:"特になし。感情的な同調が強い場合は職場の不満に巻き込まれるリスクがあります。"},low:{bg:"「他者のせい」「辞めればいい」という反応パターンが定着している可能性があります。",ap:"「そのときどんな気持ちでそう思いましたか？」と感情の背景を聞いてください。",ri:"入職後に不満が出たとき、突然離職する可能性があります。「うちでの不満の出し方」を必ず確認してください。"}}},
+{text:"仕事において、あなたはどちらのタイプに近いですか？",note:"どちらがいい・悪いではありません。近いほうを選んでください。",axis:"team",choices:[{t:"チームで動くのが好きで、一人だと物足りなく感じる",h:"high",l:"チーム志向型"},{t:"チームでも一人でも、どちらでも対応できる",h:"high",l:"両対応型"},{t:"一人でやるほうが自分のペースで動けて好き",h:"mid",l:"個人志向型"},{t:"チームは好きだけど、合わない人がいると一気にしんどくなる",h:"low",l:"人間関係依存型"},{t:"チームは少し苦手で、なるべく関わらずに仕事したい",h:"low",l:"孤立志向型"}],drills:{high:{経験:"「チームで動いてうまくいった経験を教えてください」",逆境:"「チームの中で難しいと感じた場面はありましたか？」",判断:"「チームと自分の意見が違うとき、どうしますか？」",役割:"「チームの中で自然と担うことになる役割はありましたか？」",再現:"「うちのチームに入ったとき、最初どう動こうと思いますか？」"},mid:{経験:"「一人で動いてうまくいった経験を教えてください」",逆境:"「一人でやって限界を感じた場面はありましたか？」",判断:"「一人でやるかチームに頼るか、どうやって決めますか？」",役割:"「チームの中での立ち位置はどんなことが多かったですか？」",再現:"「うちは連携が多い職場です。どう思いますか？」"},low:{経験:"「合わない人がいて、どうしたか教えてください」",逆境:"「チームの関係が原因でしんどくなった経験を教えてください」",判断:"「合わない人とどこまで関われますか？」",役割:"「そのとき自分の仕事は果たせていましたか？」",再現:"「うちでも合わない人が出る可能性があります。どう対処しますか？」"}},memo:{high:{bg:"チームの中で力を発揮できる人です。介護・厨房の連携が多い現場に向いています。",ap:"「具体的にどんなチームが動きやすかったですか？」と聞くと相性のよい環境が確認できます。",ri:"特になし。"},mid:{bg:"自分のペースを大切にするタイプです。チームの動きに合わせることが求められる場面での対応力を確認する必要があります。",ap:"「うちは連携が多いですが、どう思いますか？」と率直に聞いてください。",ri:"我流が強すぎると現場での摩擦になります。"},low:{bg:"人間関係や孤立への傾向が強い場合、チームワークが求められる現場で早期に疲弊するリスクがあります。",ap:"「どんな人となら一緒に働けますか？」と聞いて許容範囲を確認してください。",ri:"介護・厨房の現場では連携なしに仕事が成り立ちません。入職後のメンター設定と定期的な1on1を推奨します。"}}},
+{text:"仕事中、先輩が忙しそうで聞きにくい状況です。でも次に何をすればいいかわかりません。どうしますか？",note:"「正しい行動」より、実際にやりそうなものを選んでください。",axis:"initiative",choices:[{t:"周りを見て、自分で判断して動く",h:"high",l:"観察自走型"},{t:"少し待って、聞けるタイミングを見計らってから聞く",h:"high",l:"タイミング確認型"},{t:"できることだけやって、わからない部分は後回しにする",h:"mid",l:"部分対応型"},{t:"先輩が空くまで、とりあえず待つ",h:"low",l:"待機型"},{t:"何をすればいいかわからず、止まってしまう",h:"low",l:"フリーズ型"}],drills:{high:{経験:"「自分で判断して動いた経験を教えてください」",逆境:"「自己判断でうまくいかなかったことはありますか？」",判断:"「自分で動くか確認するか、どうやって決めていますか？」",役割:"「チームの中でどういう立ち位置が多かったですか？」",再現:"「うちでは慣れてきたら自分で動く場面が増えます。どう思いますか？」"},mid:{経験:"「できることだけやって後回しにして、うまくいったことはありますか？」",逆境:"「後回しにして問題が起きたことはありましたか？」",判断:"「どこまで自分で動いて、どこから聞きますか？」",役割:"「チームでどういうポジションが一番やりやすかったですか？」",再現:"「先輩が手が空かない場面でも対応できそうですか？」"},low:{経験:"「待っていてよかった経験と、困った経験を教えてください」",逆境:"「止まってしまったとき、その後どうなりましたか？」",判断:"「指示がないときに動くための、自分なりのルールはありますか？」",役割:"「今まで一番やりやすかった職場環境を教えてください」",再現:"「うちでは業務中に判断が必要な場面があります。どう感じますか？」"}},memo:{high:{bg:"自分で考えて動ける人です。指示待ちにならず、現場の流れを見ながら行動できます。",ap:"「自己判断でうまくいかなかった経験」を聞くと、暴走リスクがないかも確認できます。",ri:"特になし。"},mid:{bg:"確認してから動く慎重な人です。「聞く力」は大切な資質ですが、スピードが求められる場面での対応力を確認する必要があります。",ap:"「どんなときは自分で動いて、どんなときは聞きますか？」と判断基準を聞いてください。",ri:"「確認できない状況」でパニックになるケースがあります。「先輩がいないときはどうする？」を必ず確認してください。"},low:{bg:"指示がないと動けないタイプです。現場で「止まってしまう」場面が起きやすいです。",ap:"「どんな環境だったら自分から動けそうですか？」と可能性を引き出すように聞いてください。",ri:"OJT期間を長めに設定することを推奨します。"}}},
+{text:"「仕事がつらい」と感じたとき、一番最初にやることは何ですか？",note:"「こうすべき」ではなく、実際に一番最初にやりそうなことを選んでください。",axis:"stress",choices:[{t:"なぜつらいのかを自分で考える",h:"high",l:"原因分析型"},{t:"信頼できる人に話す",h:"high",l:"相談型"},{t:"とりあえず何も考えず休む",h:"mid",l:"気分転換型"},{t:"つらい原因を誰かや何かのせいにして気持ちを落ち着かせる",h:"low",l:"他責発散型"},{t:"「もう無理かも」と思って辞めることを考える",h:"low",l:"離脱思考型"}],drills:{high:{経験:"「つらい原因を考えて、解決できた経験を教えてください」",逆境:"「原因を考えてもどうにもならなかった場面はありましたか？」",判断:"「一人で解決するか誰かに頼るか、どうやって決めますか？」",役割:"「そのとき周りに頼れる人はいましたか？」",再現:"「うちでつらくなったとき、誰かに話せそうですか？」"},mid:{経験:"「休んで気持ちが切り替えられた経験を教えてください」",逆境:"「休んでも解決しなかったことはありますか？」",判断:"「休む以外に、気持ちを立て直す方法はありますか？」",役割:"「そのとき誰かに頼りましたか？」",再現:"「うちでつらい場面が出たとき、相談できそうですか？」"},low:{経験:"「誰かのせいにして気持ちが楽になった経験と、その後どうなったかを教えてください」",逆境:"「辞めることを考えた中で、思いとどまった経験はありますか？」",判断:"「辞めるかどうかを決めるとき、何を基準にしますか？」",役割:"「そのとき職場の誰かに話しましたか？」",再現:"「うちでつらくなったとき、まず誰に伝えますか？」"}},memo:{high:{bg:"つらさに向き合い、原因を考えたり誰かに話したりできる人です。",ap:"「一人で抱え込みすぎていませんか？」と確認してください。",ri:"特になし。入職後も「相談できる環境」を明示しておくことが重要です。"},mid:{bg:"ストレスを「休む」ことでリセットするタイプです。根本的な解決につながりにくい場合があります。",ap:"「休んだあと、また同じことが起きたらどうしますか？」と問題解決の意識を確認してください。",ri:"特になし。「休む」だけで解決できない問題が蓄積すると突然離職につながる場合があります。"},low:{bg:"「他責」「辞める」が最初の反応として定着しているパターンです。",ap:"「そのとき、自分にできることはありましたか？」と静かに聞いてください。",ri:"入職後に同じパターンが出るリスクがあります。「うちでのつらさの相談先」を入職時に明確に伝えてください。"}}},
+{text:"自分の「ちょっと直したいな」と思っているところを選んでください。",note:"誰でも当てはまるものがあります。一番近いものを気軽に選んでください。",axis:"self",choices:[{t:"頼まれると断れなくて、キャパオーバーになりやすい",h:"mid",l:"断れない型"},{t:"嫌なことがあっても言えず、ひとりで抱えてしまう",h:"mid",l:"抱え込み型"},{t:"感情が顔や態度に出やすいと自分でも思う",h:"low",l:"感情表出型"},{t:"気分のムラが激しくて、調子がいいときと悪いときの差が大きい",h:"low",l:"ムラ型"},{t:"特に思い当たらない",h:"mid",l:"自覚薄型"}],drills:{high:{経験:"「断れずに大変だった経験や、抱え込んで困った経験を教えてください」",逆境:"「一番しんどかったのはどんな場面でしたか？」",判断:"「断るか引き受けるかを判断するとき、何を基準にしていますか？」",役割:"「そのとき周りに頼れる人はいましたか？」",再現:"「うちでしんどいとき、誰かに言えそうですか？」"},mid:{経験:"「感情が出てしまって、関係や仕事にどんな影響がありましたか？」",逆境:"「一番感情が出てしまってきつかった場面を教えてください」",判断:"「感情が出そうなとき、どうしようとしていますか？」",役割:"「そのとき周囲はどんな反応をしていましたか？」",再現:"「うちでも感情がきつくなる場面があります。どんなサポートがあれば助かりますか？」"},low:{経験:"「特に思い当たらないという理由を聞かせてもらえますか？」",逆境:"「職場や人間関係でうまくいかなかった経験はありますか？」",判断:"「自分の行動を振り返ることはありますか？」",役割:"「周りからどんな人だと言われますか？」",再現:"「うちで何か困ったことが出たとき、誰かに相談できそうですか？」"}},memo:{high:{bg:"自分の弱みを自覚していて選べた人です。自覚があることは改善の出発点です。",ap:"「具体的にどんな場面でそうなりやすいですか？」と深掘りしてください。",ri:"「断れない型」「抱え込み型」はバーンアウトリスクがあります。定期的に声をかける体制を作ってください。"},mid:{bg:"感情が表に出やすい・ムラがあるタイプです。自覚があることはプラスです。",ap:"「どんな場面でそうなりやすいですか？」と具体化してください。",ri:"利用者・スタッフ双方との関係で感情的なやり取りが生じるリスクがあります。"},low:{bg:"「特に思い当たらない」は、自己認識が浅い可能性があります。",ap:"「職場でうまくいかなかった経験」を引き出して、本人の行動パターンを確認してください。",ri:"問題が起きたとき「自分は悪くない」となりやすいです。入職後の様子を注意深く観察してください。"}}},
+{text:"「苦手だな」と思う人と同じチームになったとき、実際どうしていましたか？",note:"「正しい行動」より、実際にやっていたことに近いものを選んでください。",axis:"team",choices:[{t:"仕事上は普通に関わりながら、うまく距離を保っていた",h:"high",l:"適度距離型"},{t:"苦手でも自分から話しかけて、関係をよくしようとした",h:"high",l:"積極改善型"},{t:"なるべく関わらず、最低限だけにしていた",h:"mid",l:"回避型"},{t:"仲のいい人に愚痴を言って、気持ちを発散させていた",h:"low",l:"愚痴発散型"},{t:"ストレスが態度や仕事に出てしまっていた",h:"low",l:"感情表出型"}],drills:{high:{経験:"「うまく距離を保てた、または関係を改善できた場面を教えてください」",逆境:"「どうしても関係が改善しなかった経験はありましたか？」",判断:"「歩み寄るか距離を置くか、どうやって判断していますか？」",役割:"「チームの中でどんな立場でその人と関わっていましたか？」",再現:"「うちでも合わない人が出る可能性があります。どう対処しますか？」"},mid:{経験:"「関わらないようにしながらも仕事がうまくいった経験を教えてください」",逆境:"「最低限の関わりで限界を感じた場面はありましたか？」",判断:"「どこまで関わるか、どうやって線引きしていましたか？」",役割:"「チームの仕事は滞りなく進められていましたか？」",再現:"「うちは連携が多い職場です。その点どう思いますか？」"},low:{経験:"「愚痴を言ったり態度に出てしまったとき、その後どうなりましたか？」",逆境:"「チームの雰囲気が悪くなったことはありましたか？」",判断:"「感情が出そうなとき、どうしようとしていますか？」",役割:"「そのとき自分の仕事は果たせていましたか？」",再現:"「うちで同じような状況になったとき、誰に相談しますか？」"}},memo:{high:{bg:"対人ストレスを自分でコントロールできる人です。",ap:"「実際にどんな相手が苦手でしたか？」と具体化すると許容範囲の広さが確認できます。",ri:"特になし。経験の具体性を確認してください。"},mid:{bg:"苦手な人と無理に関わらない選択ができる人です。",ap:"「最低限の関わりでも仕事はちゃんとできていましたか？」と影響度を確認してください。",ri:"連携が多い職場では「関わらない」戦略が限界になる場面があります。"},low:{bg:"感情が人間関係や職場の空気に影響するタイプです。",ap:"「そのとき周りはどう見ていたと思いますか？」と客観視できるかを確認してください。",ri:"チームの雰囲気を悪化させる可能性があります。定期的に1on1で様子を確認することを推奨します。"}}},
+{text:"仕事でミスをしてしまったとき、どうしていましたか？",note:"「こうすべき」ではなく、実際にやっていたことに近いものを選んでください。",axis:"blame",choices:[{t:"まず謝って、どうリカバリーするかを考えた",h:"high",l:"修復優先型"},{t:"なぜミスをしたかを振り返って、次に活かそうとした",h:"high",l:"学習型"},{t:"自分を責めすぎて、しばらく引きずっていた",h:"mid",l:"過度自責型"},{t:"誰かに話を聞いてもらって、気持ちを落ち着かせていた",h:"mid",l:"感情発散型"},{t:"状況や周りのせいにしてしまうことがあった",h:"low",l:"他責型"}],drills:{high:{経験:"「ミスをして、うまくリカバリーできた経験を教えてください」",逆境:"「リカバリーしようとしても難しかった場面はありましたか？」",判断:"「ミスをしたとき、まず何を優先して動きますか？」",役割:"「そのとき一人で対処しましたか？誰かに頼りましたか？」",再現:"「うちでミスをしたとき、正直に話してもらえそうですか？」"},mid:{経験:"「引きずった経験で、最終的にどう気持ちを切り替えましたか？」",逆境:"「引きずりすぎて仕事に影響した場面はありましたか？」",判断:"「気持ちを切り替えるために、自分でやっていることはありますか？」",役割:"「そのとき周りは何か声をかけてくれましたか？」",再現:"「うちでミスをしたとき、誰かに相談できそうですか？」"},low:{経験:"「周りのせいにしてしまったとき、その後どうなりましたか？」",逆境:"「自分のミスだと認めにくかった場面はどんなときでしたか？」",判断:"「ミスの原因が自分にあると気づいたとき、どうしますか？」",役割:"「そのとき周りの人とはどんな関係でしたか？」",再現:"「うちでミスが起きたとき、正直に話しやすい環境だと感じてもらえそうですか？」"}},memo:{high:{bg:"ミスを「次に活かす経験」に変えられる人です。",ap:"「実際にリカバリーできた経験」を引き出すと行動力の確認ができます。",ri:"特になし。完璧主義が強いと自分を追い込む場合があります。"},mid:{bg:"自責が強く、ミスを引きずりやすいタイプです。真面目で誠実な反面、メンタルに負荷がかかりやすいです。",ap:"「そういうとき、誰かに頼れていましたか？」と孤立していないかを確認してください。",ri:"「ミスしても大丈夫な環境」と伝えることが重要です。"},low:{bg:"ミスを他者や環境のせいにする傾向があります。",ap:"「そのとき、自分にできることは何かありましたか？」と静かに聞いてください。",ri:"現場での信頼関係に影響します。OJT体制を丁寧に組んでください。"}}},
+{text:"3年後の自分について、一番「ありそうだな」と思うのはどれですか？",note:"「こうなりたい」より「実際なりそう」を選んでください。",axis:"motivation",choices:[{t:"今の職場で一人前として認められている",h:"high",l:"成長継続型"},{t:"この業界でスキルを積んで、もっとよい立場にいる",h:"high",l:"キャリアアップ型"},{t:"職場は変わっているかもしれないけど、この業界にはいる",h:"mid",l:"業界継続型"},{t:"正直、全然イメージできない",h:"mid",l:"短期視野型"},{t:"違う仕事をしている可能性が高い",h:"low",l:"転換志向型"}],drills:{high:{経験:"「目標に向かって頑張れた経験を教えてください」",逆境:"「目標に向かう中で、一番きつかった場面を教えてください」",判断:"「3年後のイメージと、うちを選んだ理由はつながっていますか？」",役割:"「チームの中でどんな存在になりたいですか？」",再現:"「うちでそのキャリアを実現するために、今からできることは何だと思いますか？」"},mid:{経験:"「『これを続けてよかった』と思えた経験はありますか？」",逆境:"「将来のイメージがわかない理由は何かありますか？」",判断:"「将来の仕事を選ぶとき、何を一番大事にしたいですか？」",役割:"「今の自分に足りないと思っているものはありますか？」",再現:"「うちでやってみたい仕事や役割のイメージはありますか？」"},low:{経験:"「『ここでずっと働きたい』と思えた場所はありましたか？」",逆境:"「今の状況で、一番変えたいことは何ですか？」",判断:"「次の職場で一番外せないものは何ですか？」",役割:"「うちでどんな役割を期待されていると思いますか？」",再現:"「うちで不満が出てきたとき、まず誰かに相談できそうですか？」"}},memo:{high:{bg:"明確な将来像を持っている人です。職場のキャリアパスとつながると定着しやすいです。",ap:"「うちでそのキャリアが実現できると思いますか？」と率直に聞くと本音の志望動機が確認できます。",ri:"特になし。目標が高すぎる場合は現実とのギャップでモチベーションが下がる可能性があります。"},mid:{bg:"将来のビジョンがまだ固まっていないタイプです。若い方に多く、必ずしもマイナスではありません。",ap:"「どんな仕事をしているときが一番やりがいを感じますか？」と聞くと本人も気づいていない動機が見えることがあります。",ri:"特になし。入職後に目標設定の機会を作ってください。"},low:{bg:"「違う仕事をしている」という回答は、現職を前提にしていない可能性を示しています。",ap:"「うちに来たいと思った理由を教えてください」と志望動機を丁寧に確認してください。",ri:"入職後すぐに「やっぱり違う」となりやすいタイプです。"}}},
+{text:"利用者様やお客様から強い言葉を受けたとき、どうしそうですか？",note:"「理想の対応」より、実際にやりそうなものを選んでください。",axis:"emotion",choices:[{t:"まず話をしっかり聞いて、相手を落ち着かせようとする",h:"high",l:"傾聴型"},{t:"焦りながらも、なんとか対応しようとする",h:"mid",l:"焦り対処型"},{t:"すぐ先輩や上司を呼んで、引き継いでもらう",h:"mid",l:"エスカレ型"},{t:"感情的になってしまって、うまく対応できなくなる",h:"low",l:"感情揺れ型"},{t:"その場はやり過ごせても、あとでかなり引きずる",h:"low",l:"後引き型"}],drills:{high:{経験:"「クレームや強い言葉にうまく対応できた経験を教えてください」",逆境:"「対応が難しかった場面はどんなときでしたか？」",判断:"「自分で対応するか上司を呼ぶか、どうやって判断しますか？」",役割:"「そのとき周りのスタッフはどんな状況でしたか？」",再現:"「うちでもクレームを受ける場面があります。一人で抱え込まずに対処できそうですか？」"},mid:{経験:"「焦りながらも対応できた経験を教えてください」",逆境:"「焦りすぎてうまくいかなかった場面はどんなときでしたか？」",判断:"「焦りを感じたとき、どうやって落ち着かせていますか？」",役割:"「そのとき頼れる先輩や上司はいましたか？」",再現:"「先輩がすぐ動ける環境と知っていたら、どう動きますか？」"},low:{経験:"「感情的になったとき、その後どうなりましたか？」",逆境:"「一番感情のコントロールが難しかった場面を教えてください」",判断:"「感情が出そうになったとき、自分でブレーキをかける方法はありますか？」",役割:"「そのとき周りはどう関わってくれましたか？」",再現:"「うちでは感情コントロールが難しい場面もあります。どんなサポートがあれば助かりますか？」"}},memo:{high:{bg:"クレーム対応において「まず聞く」ができる人です。感情ではなく相手の話に集中できる安定感があります。",ap:"「実際にうまくいった経験」を引き出すと単なる理想論でないかが確認できます。",ri:"特になし。「一人で全部やろうとする」タイプはエスカレの判断基準も確認してください。"},mid:{bg:"焦りはあるが対応しようとする意志がある人です。上司に頼る判断は正解の場面も多いです。",ap:"「上司を呼ぶかどうかの判断基準を教えてください」と聞くと冷静さが確認できます。",ri:"焦りが強いと利用者様に伝わる場合があります。「落ち着いた対応の練習」をOJTに組み込むことを推奨します。"},low:{bg:"感情的になる・引きずるどちらも利用者様対応の現場では影響が大きいです。",ap:"「そういうとき、自分でどうしようとしていますか？」と自己コントロールの意識を確認してください。",ri:"「一人にしない体制」を入職前に明示し、先輩が必ずそばにいる期間を設けてください。"}}},
+{text:"職場で「こうすればもっとよくなるのに」と思ったとき、どうしますか？",note:"実際にやりそうなものを選んでください。",axis:"initiative",choices:[{t:"上司や先輩に相談して、一緒に考えてもらう",h:"high",l:"相談改善型"},{t:"小さいことなら自分で判断してやってみる",h:"high",l:"自走改善型"},{t:"自分が正しいと思っても、今のやり方に従う",h:"mid",l:"ルール重視型"},{t:"誰かが気づいて変えてくれるのを待つ",h:"low",l:"受身型"},{t:"「自分には関係ない」と思って気にしない",h:"low",l:"無関心型"}],drills:{high:{経験:"「改善を提案したり自分で動いたりした経験を教えてください」",逆境:"「提案したけど変わらなかったとき、どうしましたか？」",判断:"「自分で動くか相談するか、どうやって決めますか？」",役割:"「チームの中で自発的に動くことは多いほうでしたか？」",再現:"「うちでも気づいたことはどんどん言ってほしいのですが、どう思いますか？」"},mid:{経験:"「今のやり方に従って、うまくいった経験を教えてください」",逆境:"「従いたくなかった場面はありましたか？どうしましたか？」",判断:"「どんなことなら自分で動き、どんなことは従いますか？」",役割:"「チームのやり方とぶつかったとき、どう対処しましたか？」",再現:"「意見を言える環境があれば、積極的に言えそうですか？」"},low:{経験:"「改善したいと思いながら動けなかった経験を教えてください」",逆境:"「職場への不満があっても言えなかった経験はありましたか？」",判断:"「動けなかった理由は何でしたか？」",役割:"「その職場でのあなたの立ち位置を教えてください」",再現:"「うちでは不満や気づきを話せる場を作ります。そういう環境があれば言いやすいですか？」"}},memo:{high:{bg:"問題に気づいたとき自分で動ける人です。現場の改善提案や自発的な行動が期待できます。",ap:"「誰かに相談してから動くことはありますか？」と聞いてください。",ri:"自己判断が強すぎると、チームのルールを無視した行動につながる場合があります。"},mid:{bg:"ルールを守る意識が高く、現場では安定して動ける可能性があります。",ap:"「自分で動きたいと思う場面はありますか？」と聞くと積極性の潜在的な部分が確認できます。",ri:"特になし。「確認できない状況」での対応力を入職後に育てていく必要があります。"},low:{bg:"「自分には関係ない」「誰かがやってくれる」という姿勢は職場への帰属意識の低さを示している可能性があります。",ap:"「職場のことが気になった経験は一度もありませんでしたか？」と優しく聞いてください。",ri:"現場への当事者意識が低い状態で入職すると孤立や早期離職につながりやすいです。"}}},
+{text:"新しい仕事を覚えるとき、どのやり方が一番「自分に合ってるな」と思いますか？",note:"理想より、実際に一番覚えやすい方法を選んでください。",axis:"team",choices:[{t:"まず全体の流れを教えてもらってから、細かく覚えていく",h:"high",l:"全体把握型"},{t:"実際にやってみながら、体で覚えるほうが早い",h:"high",l:"体験学習型"},{t:"手順をひとつひとつ丁寧に教えてもらいながら覚える",h:"mid",l:"手順重視型"},{t:"メモを取りながら、自分でまとめてから動く",h:"high",l:"整理型"},{t:"新しいことを覚えるのはどうしても時間がかかる",h:"low",l:"習得困難型"}],drills:{high:{経験:"「新しい仕事を覚えるのがうまくいった経験を教えてください」",逆境:"「覚えるのに時間がかかって困った場面はありましたか？」",判断:"「わからないことが出たとき、どうやって解決していますか？」",役割:"「教えてもらうとき、どんな関係や環境だとうまくいきますか？」",再現:"「うちでは最初に先輩が教える期間があります。どう思いますか？」"},mid:{経験:"「手順を丁寧に教えてもらってうまくいった経験を教えてください」",逆境:"「教わったのにうまく覚えられなかった場面はありましたか？」",判断:"「どこまで自分で確認して、どこから人に聞きますか？」",役割:"「教えてくれる先輩との関係はどんな感じが一番やりやすいですか？」",再現:"「何か教え方で希望はありますか？」"},low:{経験:"「なんとか覚えられた仕事はありましたか？どんな工夫をしましたか？」",逆境:"「覚えられずに一番きつかった場面はどんなときでしたか？」",判断:"「自分にはどんな教え方が合っていると思いますか？」",役割:"「教える側とのコミュニケーションはうまく取れていましたか？」",再現:"「覚えることが多い時期に、どんなサポートがあれば助かりそうですか？」"}},memo:{high:{bg:"自分に合った学習スタイルを理解していて、新しい環境への適応が早いタイプです。",ap:"「覚えるのが得意な仕事と苦手な仕事はありましたか？」と聞くと向き不向きが確認できます。",ri:"特になし。自信過剰は確認不足によるミスに注意が必要です。"},mid:{bg:"丁寧に教えてもらう環境があれば力を発揮できる人です。",ap:"「手順外の対応が求められる場面でどうしますか？」と臨機応変な対応力が確認できます。",ri:"手順外の対応が求められる場面でパニックになりやすいです。"},low:{bg:"習得に時間がかかるタイプです。サポート次第で力を発揮できる可能性があります。",ap:"「どんなサポートがあれば助かりますか？」と具体的に聞くことで必要な体制が見えてきます。",ri:"OJT期間を長めに設定し「困ったらすぐ言える」環境を明示することが重要です。"}}},
+{text:"最後にひとつだけ。この診断に答えながら、「よく見られるように選ぼう」と思いましたか？",note:"どれを選んでも大丈夫です。これが一番気楽に答えてほしい質問です。",axis:"self",choices:[{t:"ほとんど思わず、自分に近いものを選べた",h:"high",l:"素直型"},{t:"少し意識したけど、なるべく自分に近いものを選んだ",h:"high",l:"自覚ある正直型"},{t:"半分くらいはいいほうを選んでしまったと思う",h:"mid",l:"半分演じ型"},{t:"かなりよく見られるように選んでしまった",h:"low",l:"演じ型"},{t:"自分に近いものを選ぶのが、そもそも難しかった",h:"low",l:"自己不明確型"}],drills:{high:{経験:"「自分に近いものを選べたのは、どんな気持ちからですか？」",逆境:"「迷った設問はありましたか？どれですか？」",判断:"「面接でも自分のことを話せそうですか？」",役割:"「普段から自分のことを話せるほうですか？」",再現:"「うちでも困ったことがあったら、気軽に話してもらえそうですか？」"},mid:{経験:"「どの設問でよく見られるように選びましたか？」",逆境:"「本当はどう選びたかったですか？」",判断:"「面接でも自分のことを話せそうですか？」",役割:"「普段、自分のことを話せるほうですか？」",再現:"「うちで困ったことがあったとき、話してもらえそうですか？」"},low:{経験:"「どんな場面で選ぶのが難しかったですか？」",逆境:"「自分のことを話すのが難しい理由は何だと思いますか？」",判断:"「面接でも話しにくいことはありますか？」",役割:"「信頼できる人には話せますか？」",再現:"「うちで信頼できる関係が作れれば、話せそうですか？」"}},memo:{high:{bg:"「自分に近いものを選べた」という自己認識自体がひとつの誠実さの表れです。診断の信頼性が高い可能性があります。",ap:"「迷った設問」を聞くと、本人が不安に思っているポイントが見えてきます。",ri:"特になし。"},mid:{bg:"「少し演じた」という自覚がある正直さは、むしろ信頼できるサインです。どこを演じたかが面接のヒントになります。",ap:"「どの設問が一番迷いましたか？」と聞くと本人が不安に思っている部分が見えます。",ri:"特になし。"},low:{bg:"「かなり演じた」「選ぶのが難しかった」は、自己認識が曖昧か、よく見られたい意識が強いタイプです。",ap:"「本当はどんな答えを選びたかったですか？」と穏やかに聞いてみてください。",ri:"面接での会話を通じて診断結果を補完することが重要です。診断だけで判断しないようにしてください。"}}}
+];
+
+function shuffleArr(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function shuffleChoices(q){return shuffleArr(q.choices.map(function(c,i){return{c:c,i:i};}));}
+var applicants=[{name:"山田 花子",ans:[0,1,0,1,1,0,0,1,0,1,0,1,0,3,1],shuffles:null},{name:"田中 健太",ans:[3,3,4,3,4,3,3,2,3,4,4,3,3,4,2],shuffles:null}];
+function hs(h){return h==="high"?3:h==="mid"?2:1;}
+function getChoice(a,qi){var ci=a.ans[qi];if(a.shuffles&&a.shuffles[qi]&&a.shuffles[qi][ci])return a.shuffles[qi][ci].c;return Qs[qi]?Qs[qi].choices[ci]:null;}
+function calcAxes(a){var axes={};Qs.forEach(function(q,qi){var ax=q.axis;if(!axes[ax])axes[ax]={sum:0,count:0};var c=getChoice(a,qi);if(c){axes[ax].sum+=hs(c.h);axes[ax].count++;}});var res={};Object.keys(axes).forEach(function(k){res[k]=axes[k].count?axes[k].sum/axes[k].count:0;});return res;}
+function axisLabel(v){if(v>=2.5)return{txt:"良好",col:"#2E7D32"};if(v>=1.8)return{txt:"要確認",col:"#E65100"};return{txt:"注意",col:"#C62828"};}
+function ini(name){var p=name.trim().split(/\s+/);return p.length>=2?p[0].slice(-1)+p[1].slice(0,1):name.slice(0,2);}
+function showApplicant(){["view-applicant","view-gate","view-admin"].forEach(function(id){document.getElementById(id).style.display="none";});document.getElementById("view-applicant").style.display="block";document.getElementById("mode-badge").textContent="受検者";document.getElementById("mode-badge").className="bdg bdg-p";buildApplicant();}
+function showGate(){["view-applicant","view-gate","view-admin"].forEach(function(id){document.getElementById(id).style.display="none";});document.getElementById("view-gate").style.display="block";document.getElementById("mode-badge").textContent="面接担当";document.getElementById("mode-badge").className="bdg bdg-g";document.getElementById("pw").value="";document.getElementById("pw-err").style.display="none";setTimeout(function(){document.getElementById("pw").focus();},100);}
+function showAdmin(){["view-applicant","view-gate","view-admin"].forEach(function(id){document.getElementById(id).style.display="none";});document.getElementById("view-admin").style.display="block";document.getElementById("mode-badge").textContent="面接担当";document.getElementById("mode-badge").className="bdg bdg-g";renderResults();}
+function checkPw(){if(document.getElementById("pw").value===PW){showAdmin();}else{document.getElementById("pw-err").style.display="block";document.getElementById("pw").value="";document.getElementById("pw").focus();}}
+function changePw(){var v=document.getElementById("new-pw").value.trim();if(!v)return;PW=v;document.getElementById("new-pw").value="";var el=document.getElementById("pw-ok");el.style.display="block";setTimeout(function(){el.style.display="none";},2000);}
+function resetData(){if(confirm("受検者データをすべて削除しますか？")){applicants=[];renderResults();}}
+function atab(name){document.querySelectorAll("#view-admin .tab-bar .tab").forEach(function(t,i){t.classList.toggle("on",["results","detail","edit","settings"][i]===name);});document.querySelectorAll("#view-admin .pane").forEach(function(p){p.classList.remove("on");});document.getElementById("p-"+name).classList.add("on");if(name==="results")renderResults();if(name==="detail")renderDetail();if(name==="edit")renderEdit();}
+function buildApplicant(){
+  curAns=new Array(Qs.length).fill(undefined);curShuffles=[];
+  var el=document.getElementById("a-questions");el.innerHTML="";
+  document.getElementById("a-name-block").style.display="none";document.getElementById("a-done").style.display="none";
+  document.getElementById("prog").style.width="0%";document.getElementById("prog-label").textContent="0 / "+Qs.length+"問";
+  Qs.forEach(function(q,qi){
+    var shuffled=shuffleChoices(q);curShuffles.push(shuffled);
+    var d=document.createElement("div");d.className="card";
+    d.innerHTML='<div style="font-size:15px;font-weight:600;margin-bottom:8px;line-height:1.65">'+(qi+1)+'．'+q.text+'</div>'+(q.note?'<div class="q-note">'+q.note+'</div>':'');
+    shuffled.forEach(function(item,ci){
+      var r=document.createElement("div");r.className="choice";r.id="ch-"+qi+"-"+ci;
+      r.innerHTML='<input type="radio" name="q'+qi+'"><span>'+item.c.t+'</span>';
+      r.onclick=(function(qi2,ci2,r2){return function(){document.querySelectorAll('[id^="ch-'+qi2+'-"]').forEach(function(x){x.classList.remove("on");});r2.classList.add("on");r2.querySelector("input").checked=true;curAns[qi2]=ci2;updateProg();};})(qi,ci,r);
+      d.appendChild(r);
+    });
+    el.appendChild(d);
+  });
+}
+function updateProg(){var n=curAns.filter(function(a){return a!==undefined;}).length;document.getElementById("prog").style.width=Math.round(n/Qs.length*100)+"%";document.getElementById("prog-label").textContent=n+" / "+Qs.length+"問";if(n===Qs.length)document.getElementById("a-name-block").style.display="block";}
+function submitApplicant(){var name=document.getElementById("a-name").value.trim();if(!name){alert("お名前を入力してください");return;}applicants.push({name:name,ans:curAns.slice(),shuffles:curShuffles.map(function(s){return s.slice();})});document.getElementById("a-questions").innerHTML="";document.getElementById("a-name-block").style.display="none";document.getElementById("a-done").style.display="block";}
+function renderResults(){
+  var el=document.getElementById("result-list");
+  if(!applicants.length){el.innerHTML='<div style="font-size:14px;color:#999;padding:16px 0;text-align:center">まだ受検者がいません</div>';return;}
+  el.innerHTML="";
+  applicants.forEach(function(a,i){
+    var axes=calcAxes(a);var lowAxes=Object.keys(axes).filter(function(k){return axes[k]<1.8;});
+    var chips=lowAxes.map(function(k){return'<span class="chip chip-rd">'+axisMap[k].label+'</span>';}).join("");
+    if(!chips)chips='<span class="chip chip-ok">注意項目なし</span>';
+    var r=document.createElement("div");r.className="person-row";
+    r.innerHTML='<div class="av">'+ini(a.name)+'</div><div style="flex:1"><div style="font-size:15px;font-weight:600">'+a.name+'</div><div style="margin-top:5px">'+chips+'</div></div><div style="font-size:12px;color:#999;flex-shrink:0">レポート →</div>';
+    (function(idx){r.onclick=function(){selIdx=idx;atab("detail");};})(i);
+    el.appendChild(r);
+  });
+}
+function renderDetail(){
+  var el=document.getElementById("detail-content");
+  if(selIdx===null||!applicants[selIdx]){el.innerHTML='<div class="card" style="margin:16px"><div style="color:#999;font-size:14px;text-align:center;padding:20px 0">一覧から受検者を選んでください</div></div>';return;}
+  var a=applicants[selIdx];var axes=calcAxes(a);
+  var lowQs=[];Qs.forEach(function(q,qi){var c=getChoice(a,qi);if(c&&c.h==="low")lowQs.push(qi);});
+  var html='<div>';
+  html+='<div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div class="av avlg">'+ini(a.name)+'</div><div><div style="font-size:18px;font-weight:700">'+a.name+'</div><div style="font-size:12px;color:#999;margin-top:2px">紫水会オリジナル診断 ／ 面接前行動特性レポート</div></div></div>'
+    +'<div style="background:#f5f5f0;border-radius:10px;padding:12px 14px;font-size:13px;color:#555;line-height:1.7">このレポートは採否の判断に使用しません。各項目は面接での会話の切り口として活用してください。低い項目は「育てにくい」ではなく「どんな経験をしてきたか」を聞く材料です。</div>'
+    +'<div style="margin-top:16px"><div style="font-size:11px;font-weight:700;color:#aaa;letter-spacing:.5px;margin-bottom:12px">行動特性サマリー</div>';
+  Object.keys(axisMap).forEach(function(k){if(axes[k]===undefined)return;var v=axes[k];var pct=Math.round((v-1)/2*100);var al=axisLabel(v);html+='<div class="axis-row"><div class="axis-lbl">'+axisMap[k].icon+' '+axisMap[k].label+'</div><div class="axis-track"><div class="axis-fill" style="width:'+pct+'%;background:'+al.col+'"></div></div><div class="axis-val" style="color:'+al.col+'">'+al.txt+'</div></div>';});
+  html+='</div></div>';
+  if(lowQs.length){html+='<div class="card" style="border:1.5px solid #FFCDD2"><div style="font-size:13px;font-weight:700;color:#C62828;margin-bottom:10px">⚠ 特に深掘りしてほしい設問</div>';lowQs.forEach(function(qi){html+='<div class="jump-item" onclick="document.getElementById(\'qd-'+qi+'\').scrollIntoView({behavior:\'smooth\'})"><span style="font-size:11px;background:#FFEBEE;color:#C62828;border-radius:99px;padding:3px 10px;flex-shrink:0;font-weight:600">Q'+(qi+1)+'</span><span>'+Qs[qi].text.slice(0,28)+'…</span><span style="font-size:11px;color:#C62828;margin-left:auto;flex-shrink:0">↓</span></div>';});html+='</div>';}
+  var drillLabels=["① 経験（満足）","② 逆境（不満足）","③ 判断基準","④ 役割","⑤ 再現性"];
+  var drillKeys=["経験","逆境","判断","役割","再現"];
+  Qs.forEach(function(q,qi){
+    var c=getChoice(a,qi);if(!c)return;
+    var isLow=c.h==="low";var isMid=c.h==="mid";
+    var dl=q.drills[c.h]||q.drills.mid;var m=q.memo[c.h]||q.memo.mid;
+    var headBg=isLow?"#FFF5F5":isMid?"#FFFBF0":"#F1FBF4";
+    var tagCol=isLow?"#C62828":isMid?"#E65100":"#2E7D32";
+    var numCls=isLow?"dnum-rd":isMid?"dnum-am":"";
+    var memoBg=isLow?"#FFF5F5":isMid?"#FFFBF0":"#F1FBF4";
+    var memoCol=isLow?"#C62828":isMid?"#E65100":"#2E7D32";
+    html+='<div class="q-card" id="qd-'+qi+'"><div class="q-head" style="background:'+headBg+'"><div style="font-size:13px;font-weight:600;flex:1;line-height:1.6">Q'+(qi+1)+'．'+q.text+'</div><span style="font-size:11px;padding:3px 10px;border-radius:99px;background:'+tagCol+'22;color:'+tagCol+';font-weight:600;flex-shrink:0">'+c.l+'</span></div>'
+      +'<div class="q-ans">回答：「'+c.t+'」</div>'
+      +'<div class="drill-sec"><div class="drill-lbl">面接での深掘り質問（5つの切り口）</div>';
+    drillKeys.forEach(function(k,ki){html+='<div class="drill-item"><div class="dnum '+numCls+'">'+(ki+1)+'</div><div><div style="font-size:10px;color:#aaa;font-weight:700;margin-bottom:3px">'+drillLabels[ki]+'</div><div>'+(dl[k]||"")+'</div></div></div>';});
+    html+='</div>';
+    if(m){var lbl=isLow?"INTERVIEWER NOTE — 要注意":"INTERVIEWER NOTE";html+='<div class="memo-box" style="background:'+memoBg+'"><div class="memo-lbl" style="color:'+memoCol+'">'+lbl+'</div><div class="memo-row"><div class="memo-icon">💡</div><div><span style="font-size:11px;font-weight:700;color:'+memoCol+'">この回答の背景</span><br><span style="color:#444;font-size:13px;line-height:1.6">'+(m.bg||"")+'</span></div></div><div class="memo-row"><div class="memo-icon">🗣</div><div><span style="font-size:11px;font-weight:700;color:'+memoCol+'">面接での接し方</span><br><span style="color:#444;font-size:13px;line-height:1.6">'+(m.ap||"")+'</span></div></div><div class="memo-row"><div class="memo-icon">⚠</div><div><span style="font-size:11px;font-weight:700;color:'+memoCol+'">現場でのリスクと対策</span><br><span style="color:#444;font-size:13px;line-height:1.6">'+(m.ri||"")+'</span></div></div></div>';}
+    html+='</div>';
+  });
+  html+='</div>';
+  el.innerHTML=html;
+}
+function renderEdit(){
+  var el=document.getElementById("edit-list");el.innerHTML="";
+  Qs.forEach(function(q,qi){
+    var d=document.createElement("div");d.style.cssText="border-bottom:1px solid #f0f0f0;padding-bottom:16px;margin-bottom:16px";
+    var hdr=document.createElement("div");hdr.style.cssText="display:flex;align-items:center;margin-bottom:8px;gap:8px";
+    hdr.innerHTML='<span style="font-size:13px;font-weight:600">Q'+(qi+1)+'</span><div style="flex:1"></div><button class="btn btnsm" style="background:#FFEBEE;color:#C62828;border:none" onclick="delQ('+qi+')">削除</button>';
+    d.appendChild(hdr);
+    var ta=document.createElement("textarea");ta.className="inp";ta.rows=2;ta.value=q.text;ta.onchange=(function(i){return function(){Qs[i].text=this.value;};})(qi);d.appendChild(ta);
+    var cl=document.createElement("div");cl.style.cssText="font-size:11px;font-weight:700;color:#aaa;margin:10px 0 6px";cl.textContent="選択肢";d.appendChild(cl);
+    q.choices.forEach(function(c,ci){
+      var row=document.createElement("div");row.style.cssText="display:flex;gap:6px;margin-bottom:8px;align-items:center";
+      var sel=document.createElement("select");sel.innerHTML='<option value="high"'+(c.h==="high"?" selected":"")+'">◎良好</option><option value="mid"'+(c.h==="mid"?" selected":"")+'">△要確認</option><option value="low"'+(c.h==="low"?" selected":"")+'">▲注意</option>';
+      sel.onchange=(function(qi2,ci2){return function(){Qs[qi2].choices[ci2].h=this.value;};})(qi,ci);
+      var inp=document.createElement("input");inp.type="text";inp.className="inp";inp.style.flex="1";inp.value=c.t;inp.onchange=(function(qi2,ci2){return function(){Qs[qi2].choices[ci2].t=this.value;};})(qi,ci);
+      row.appendChild(sel);row.appendChild(inp);d.appendChild(row);
+    });
+    el.appendChild(d);
+  });
+}
+function addQ(){Qs.push({text:"新しい設問を入力してください",note:"",axis:"team",choices:[{t:"選択肢A",h:"high",l:""},{t:"選択肢B",h:"mid",l:""},{t:"選択肢C",h:"mid",l:""},{t:"選択肢D",h:"low",l:""},{t:"選択肢E",h:"low",l:""}],drills:{high:{経験:"",逆境:"",判断:"",役割:"",再現:""},mid:{経験:"",逆境:"",判断:"",役割:"",再現:""},low:{経験:"",逆境:"",判断:"",役割:"",再現:""}},memo:{high:{bg:"",ap:"",ri:""},mid:{bg:"",ap:"",ri:""},low:{bg:"",ap:"",ri:""}},warn_low:"",warn_mid:""});renderEdit();}
+function delQ(i){if(confirm("削除しますか？")){Qs.splice(i,1);renderEdit();}}
+showApplicant();
+</script>
